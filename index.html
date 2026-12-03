@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SafeBite: Smart food health scanner for Indian packaged food barcodes, nutrition labels, hidden sugars, palm oil, additives, and allergen alerts.">
+  <title>SafeBite — Food Health Scanner &amp; Nutrition Analyzer</title>
+  <style>
+    :root { color-scheme: dark light; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.65;
+    }
+    a { color: #34d399; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .header {
+      border-bottom: 1px solid #1e293b;
+      background: rgba(15, 23, 42, 0.92);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+    .nav-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #f8fafc;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.92rem;
+    }
+    .nav-links a { color: #cbd5e1; }
+    .nav-links a:hover { color: #34d399; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 20px 32px;
+    }
+    .hero {
+      background: linear-gradient(180deg, #1e293b 0%, #162032 100%);
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 44px 32px;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      color: #f8fafc;
+    }
+    .hero h1 span { color: #10b981; }
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 28px;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: #10b981;
+      color: #06281e;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+    }
+    .btn-primary:hover { background: #34d399; text-decoration: none; }
+    .btn-secondary {
+      display: inline-block;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+    }
+    .btn-secondary:hover { border-color: #10b981; text-decoration: none; }
+
+    .section-title {
+      font-size: 1.35rem;
+      color: #f8fafc;
+      margin: 0 0 18px;
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: #34d399;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #cbd5e1;
+    }
+
+    .steps {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 26px 24px;
+      margin-bottom: 32px;
+    }
+    .steps ol {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: #cbd5e1;
+    }
+    .steps li { margin-bottom: 8px; }
+
+    .disclaimer {
+      background: #0b1220;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin-bottom: 28px;
+    }
+
+    .footer {
+      border-top: 1px solid #1e293b;
+      padding: 24px 20px 36px;
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="nav-wrap">
+      <a class="brand" href="https://safebita.me" style="text-decoration:none;">
+        <span class="brand-badge">S</span>
+        <span>SafeBite</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="https://safebita.me/privacy.html">Privacy Policy</a>
+        <a href="https://safebita.me/terms.html">Terms of Use</a>
+        <a href="https://safebita.me/delete-account.html">Delete Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">Smart Food Label &amp; Ingredient Transparency</div>
+      <h1>Know What’s Inside Your Food <span>Before You Eat</span></h1>
+      <p>
+        SafeBite helps you scan packaged food barcodes and nutrition labels to spot hidden sugars,
+        palm oil, food additives, and personal allergens with clear, unbiased health verdicts.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="mailto:support@safebita.me?subject=SafeBite%20Android%20Early%20Access">Android App Support &amp; Access</a>
+        <a class="btn-secondary" href="https://safebita.me/privacy.html">Privacy &amp; Data Policy</a>
+      </div>
+    </section>
+
+    <h2 id="features" class="section-title">What SafeBite Does</h2>
+    <section class="grid">
+      <div class="card">
+        <h3>Barcode &amp; Nutrition OCR</h3>
+        <p>Scan product barcodes or capture nutrition facts tables directly with your camera using fast on-device text and barcode recognition.</p>
+      </div>
+      <div class="card">
+        <h3>Clear Health Verdicts</h3>
+        <p>Get a single, transparent verdict—Healthy, Moderate, or Unhealthy—with plain-language reasons per 100g/100ml and per serving.</p>
+      </div>
+      <div class="card">
+        <h3>Allergen &amp; Diet Alerts</h3>
+        <p>Configure Vegetarian, Vegan, Jain, or Diabetic-Friendly profiles and flag allergens like peanuts, dairy, gluten, soy, and more.</p>
+      </div>
+      <div class="card">
+        <h3>Sugar &amp; Spike Insights</h3>
+        <p>Evaluate carbohydrate-to-fiber ratios, added sugars, sodium levels, palm oil, and INS food additives at a glance.</p>
+      </div>
+      <div class="card">
+        <h3>Family Profiles &amp; Diary</h3>
+        <p>Switch between up to 4 family profiles, track daily calories and macros, and review 7-day nutrition trends.</p>
+      </div>
+      <div class="card">
+        <h3>NutriCoach AI Assistant</h3>
+        <p>Ask practical questions about scanned products, compare foods side by side, and discover healthier alternatives.</p>
+      </div>
+    </section>
+
+    <section class="steps">
+      <h2 class="section-title" style="margin-bottom:8px;">How to Get Started</h2>
+      <ol>
+        <li><strong>Scan a label:</strong> Point your camera at a barcode or packaged nutrition table.</li>
+        <li><strong>Read the verdict:</strong> Review the health score, key nutrient warnings, and ingredient flags.</li>
+        <li><strong>Set your profile:</strong> Personalize your allergen alerts and dietary preferences in seconds.</li>
+      </ol>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Disclaimer:</strong> SafeBite is for general nutrition information and educational wellness guidance only.
+      It is not medical advice, clinical diagnosis, or treatment. Always consult a qualified healthcare professional or dietitian
+      for personal medical or dietary decisions.
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>&copy; 2026 SafeBite Intelligence &bull; Package: <code>com.safebite.app</code></div>
+    <div class="footer-links">
+      <a href="https://safebita.me/privacy.html">Privacy Policy</a>
+      <a href="https://safebita.me/terms.html">Terms of Use</a>
+      <a href="https://safebita.me/delete-account.html">Delete Account</a>
+      <a href="mailto:support@safebita.me">support@safebita.me</a>
+    </div>
+  </footer>
+</body>
+</html>
